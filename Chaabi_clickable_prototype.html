@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chaabi wireframes · Team Blind Love · ProdSprint 2027</title>
+<style>
+  :root{--green:#0F4C4A;--brass:#C8902E;--ink:#12302F;--paper:#EEF5F1;--alert:#C4452D;--brasslt:#F6E7C8;--mint:#D7EBE3;--white:#FFFFFF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Montserrat,Arial,sans-serif;color:var(--ink);background:var(--paper);padding:32px}
+  h1{font-family:Bitter,Georgia,serif;font-size:30px;color:var(--green)}
+  .intro{max-width:1180px;margin:8px 0 28px;font-size:15px;line-height:1.5}
+  .flowtitle{font-family:Bitter,Georgia,serif;font-size:20px;color:var(--green);margin:26px 0 12px}
+  .row{display:flex;flex-wrap:wrap;gap:28px}
+  .shot{width:300px}
+  .label{font-weight:700;font-size:14px;margin:10px 0 4px}
+  .legend{font-size:12.5px;line-height:1.45}
+  .legend b{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--brass);color:var(--white);text-align:center;font-size:11px;line-height:18px;margin-right:4px}
+  /* phone at 9:19.5 */
+  .phone{width:300px;height:650px;border:3px solid var(--ink);border-radius:34px;background:var(--white);position:relative;overflow:hidden;padding:44px 18px 18px}
+  .phone:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:70px;height:12px;border-radius:8px;background:var(--ink)}
+  .who{position:absolute;top:24px;left:18px;font-size:10px;font-weight:700;color:var(--green)}
+  .bar{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:var(--green);margin-bottom:12px}
+  .chip{border:1.5px dashed var(--green);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:700;color:var(--green);background:var(--mint)}
+  .t{font-family:Bitter,Georgia,serif;font-size:23px;line-height:1.2;color:var(--ink);margin:6px 0 10px}
+  .s{font-size:14px;line-height:1.4;margin-bottom:12px}
+  .card{border:2px solid var(--green);border-radius:16px;padding:12px;margin-bottom:10px;background:var(--white);position:relative}
+  .card.dot{border-style:dashed}
+  .person{display:flex;align-items:center;gap:10px}
+  .av{width:40px;height:40px;border-radius:50%;background:var(--brasslt);border:2px solid var(--brass);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--ink)}
+  .pn{font-weight:700;font-size:15px}.pr{font-size:12px}
+  .rule{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;padding:9px 0;border-bottom:1.5px dotted var(--green)}
+  .tog{width:42px;height:24px;border-radius:12px;background:var(--green);position:relative;border:2px solid var(--green)}
+  .tog:after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--white)}
+  .btn{display:block;width:100%;border-radius:14px;padding:14px;font-size:17px;font-weight:800;text-align:center;margin-top:10px;border:2px solid var(--green)}
+  .p{background:var(--green);color:var(--white)}
+  .g{background:var(--white);color:var(--green)}
+  .a{background:var(--alert);border-color:var(--alert);color:var(--white)}
+  .big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .tile{border:2px solid var(--green);border-radius:16px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:var(--mint);text-align:center}
+  .tile svg{margin-bottom:6px}
+  .mic{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:66px;height:66px;border-radius:50%;background:var(--brass);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center}
+  .amt{font-family:Bitter,Georgia,serif;font-size:38px;font-weight:700;color:var(--ink)}
+  .note{font-size:12px;line-height:1.35;background:var(--brasslt);border:1.5px dashed var(--brass);border-radius:10px;padding:8px;margin-top:8px}
+  .m{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--brass);color:var(--white);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);z-index:5}
+  .pause{background:var(--brasslt);height:calc(100% + 62px);margin:-44px -18px -18px;padding:54px 20px 20px;text-align:center}
+  .timer{width:120px;height:120px;border-radius:50%;border:8px solid var(--brass);margin:14px auto;display:flex;align-items:center;justify-content:center;font-family:Bitter,Georgia,serif;font-size:40px;font-weight:700;background:var(--white)}
+  .guide{background:var(--green);color:var(--white);border-radius:12px;padding:10px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .stop{background:var(--white);color:var(--green);border-radius:8px;padding:4px 10px;font-size:12px}
+  .circle{position:absolute;border:4px dashed var(--alert);border-radius:50%}
+  .mask{background:repeating-linear-gradient(45deg,var(--mint),var(--mint) 6px,var(--white) 6px,var(--white) 12px);border:2px dashed var(--green);border-radius:10px;padding:10px;font-size:12px;font-weight:700;text-align:center;color:var(--green)}
+  .ok{width:74px;height:74px;border-radius:50%;background:var(--mint);border:3px solid var(--green);margin:20px auto 10px;display:flex;align-items:center;justify-content:center}
+  footer{margin-top:30px;font-size:12px}
+</style>
+
+<style id="proto">
+body.proto{padding:0;display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+body.proto>h1,body.proto>.intro,body.proto .flowtitle,body.proto footer{display:none}
+#side{background:#0F4C4A;color:#fff;padding:22px 18px;font-size:14px}
+#side h2{font-family:Bitter,Georgia,serif;font-size:24px;color:#F6E7C8;margin-bottom:6px}
+#side p{font-size:12.5px;line-height:1.45;margin-bottom:14px}
+#side button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:22px;border:2px dotted #C8902E;background:#12302F;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+#side button.on{background:#C8902E;color:#12302F;border-style:solid}
+#side label{display:block;margin-top:14px;font-size:12.5px}
+#stage{display:flex;flex-direction:column;align-items:center;padding:24px}
+#stage .row{display:contents}
+#stage .shot{display:none}
+#stage .shot.active{display:block}
+#nav{display:flex;gap:10px;margin-top:14px}
+#nav button{padding:10px 18px;border-radius:22px;border:2px solid #0F4C4A;background:#fff;color:#0F4C4A;font-weight:800;cursor:pointer}
+#crumb{font-family:Bitter,Georgia,serif;font-size:18px;color:#0F4C4A;margin-bottom:10px;text-align:center}
+#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#12302F;color:#fff;padding:12px 20px;border-radius:22px;font-weight:700;font-size:14px;display:none;border:2px solid #C8902E;z-index:99}
+.hot{cursor:pointer;outline:3px solid transparent;transition:outline .15s}
+.hot:hover{outline:3px dashed #C4452D;outline-offset:2px}
+body.nomark .m,body.nomark .legend{display:none}
+</style>
+</head>
+<body>
+<h1>Chaabi: wireframes</h1>
+<p class="intro"><b>Team Blind Love · ProdSprint 2027 Round 2.</b> Chaabi is a mode inside the elder's own bank or UPI app, plus a small companion app for the trusted person. The elder keeps the phone in her hand: everyday payments stay hers alone; risky ones need a second key from someone she chose. Screens follow Sudha Kulkarni (67, Nashik, composite persona) and her nephew Rahul (34). Phone frames are at true 9:19.5 proportion. Numbered markers are explained under each screen. Large type, one decision per screen, voice read-out in her language (Bhashini).</p>
+
+<!-- FLOW A -->
+<div class="flowtitle">Flow A · Set-up and everyday use (she does it alone)</div>
+<div class="row">
+
+<div class="shot" id="s1"><div class="phone"><div class="who">Sudha's phone</div>
+ <div class="bar"><span>Chaabi set-up</span><span class="chip">Marathi · voice on</span></div>
+ <div class="t">Who will be your second key?</div>
+ <div class="card"><div class="person"><div class="av">R</div><div><div class="pn">Rahul (nephew)</div><div class="pr">15 minutes away</div></div></div></div>
+ <div class="card"><div class="person"><div class="av">P</div><div><div class="pn">Priya (daughter)</div><div class="pr">Pune</div></div></div></div>
+ <div class="s" style="font-weight:700;margin:10px 0 2px">Ask them only when:</div>
+ <div class="rule">I pay someone new<span class="tog"></span></div>
+ <div class="rule">I pay more than ₹10,000<span class="tog"></span></div>
+ <div class="rule">I am on a call with an unknown number<span class="tog"></span></div>
+ <div class="note">They will see the amount and who you pay. <b>Never your balance.</b> You can remove them any time.</div>
+ <span class="m" style="top:118px;right:14px">1</span><span class="m" style="top:298px;right:66px">2</span><span class="m" style="top:434px;right:60px">3</span>
+</div>
+<div class="label">A1 · Choose second keys and rules</div>
+<div class="legend"><b>1</b>She picks up to two people she trusts.<br><b>2</b>Rules in plain words, set by her, with defaults.<br><b>3</b>Consent in her language: exactly what they will and will not see (DPDP).</div></div>
+
+<div class="shot" id="s2"><div class="phone"><div class="who">Sudha's phone</div>
+ <div class="bar"><span>Bank app · Chaabi mode</span><span class="chip">Chaabi on</span></div>
+ <div class="t">Namaskar, Sudha</div>
+ <div class="big">
+  <div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0F4C4A" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Pay a bill</div>
+  <div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0F4C4A" stroke-width="2"><path d="M4 12h14M13 6l6 6-6 6"/></svg>Send money</div>
+  <div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0F4C4A" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>Scan and pay</div>
+  <div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0F4C4A" stroke-width="2"><circle cx="9" cy="9" r="4"/><path d="M12 12l9 9M17 17l2-2M19 19l2-2"/></svg>My second keys</div>
+ </div>
+ <div class="card dot"><div class="s" style="margin:0"><b>Second keys:</b> Rahul, Priya<br>Asked only for: new person, above ₹10,000, unknown caller</div></div>
+ <div class="mic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#12302F" stroke-width="2.2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div>
+ <span class="m" style="top:150px;left:10px">4</span><span class="m" style="top:392px;right:10px">5</span><span class="m" style="bottom:40px;right:84px">6</span>
+</div>
+<div class="label">A2 · Home inside her bank app</div>
+<div class="legend"><b>4</b>Four big actions only; one decision per screen.<br><b>5</b>Her rules always visible, so nothing is hidden from her.<br><b>6</b>Speak instead of tap: "Pay the electricity bill".</div></div>
+
+<div class="shot" id="s3"><div class="phone"><div class="who">Sudha's phone</div>
+ <div class="bar"><span>Pay a bill</span><span class="chip">No second key needed</span></div>
+ <div class="ok"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0F4C4A" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></div>
+ <div class="t" style="text-align:center">Paid. You did it yourself.</div>
+ <div class="card" style="text-align:center"><div class="s" style="margin:0">Electricity board</div><div class="amt">₹1,240</div><div class="s" style="margin:0">Known biller · under your ₹10,000 limit</div></div>
+ <div class="note">This month: you paid 2 bills. Rahul guided you once.<br>This note stays on your phone. No one else is told.</div>
+ <div class="btn g" style="margin-top:22px">Read it out to me</div>
+ <span class="m" style="top:66px;right:10px">7</span><span class="m" style="top:430px;right:10px">8</span>
+</div>
+<div class="label">A3 · Routine payment, no extra step</div>
+<div class="legend"><b>7</b>Known payee under her limit: no second key, no extra screen.<br><b>8</b>Progress she can feel, kept private to her.</div></div>
+
+<div class="shot" id="s4"><div class="phone"><div class="who">Sudha's phone</div>
+ <div class="guide"><span>Rahul can see and point.<br>Only you can tap.</span><span class="stop">Stop</span></div>
+ <div class="t">Pay a bill</div>
+ <div class="big">
+  <div class="tile">Electricity</div><div class="tile">Mobile</div><div class="tile">Gas</div><div class="tile">Water</div>
+ </div>
+ <div class="circle" style="top:150px;left:18px;width:142px;height:116px"></div>
+ <div class="mask">PIN, OTP and balance are hidden from Rahul</div>
+ <div class="s" style="margin-top:12px">Rahul: "Tap the one with the bulb, kaku."</div>
+ <span class="m" style="top:78px;right:8px">9</span><span class="m" style="top:262px;left:150px">10</span><span class="m" style="top:400px;right:8px">11</span>
+</div>
+<div class="label">A4 · Guide mode, first time only</div>
+<div class="legend"><b>9</b>She can end it any time.<br><b>10</b>Rahul draws a circle; he cannot tap or type.<br><b>11</b>Sensitive fields masked on his side.</div></div>
+</div>
+
+<!-- FLOW B -->
+<div class="flowtitle">Flow B · A risky payment: the second key</div>
+<div class="row">
+
+<div class="shot" id="s5"><div class="phone"><div class="who">Sudha's phone</div>
+ <div class="bar"><span>Send money</span><span class="chip">Second key needed</span></div>
+ <div class="t">Paying someone new</div>
+ <div class="card" style="text-align:center"><div class="s" style="margin:0">Sai Physio Care · new person</div><div class="amt">₹18,000</div></div>
+ <div class="s">Your rule says: ask a second key for anyone new or above ₹10,000.</div>
+ <div class="btn p">Ask Rahul</div>
+ <div class="btn g">Ask Priya</div>
+ <div class="btn g">Cancel</div>
+ <span class="m" style="top:198px;right:10px">12</span><span class="m" style="top:372px;right:10px">13</span>
+</div>
+<div class="label">B1 · She starts it; Chaabi asks her rule</div>
+<div class="legend"><b>12</b>Amount and payee in large type, read aloud.<br><b>13</b>She chooses whom to ask.</div></div>
+
+<div class="shot" id="s6"><div class="phone"><div class="who">Rahul's phone · companion app</div>
+ <div class="bar"><span>Chaabi</span><span class="chip">Request from Sudha kaku</span></div>
+ <div class="t">Sudha kaku wants to pay</div>
+ <div class="card" style="text-align:center"><div class="amt">₹18,000</div><div class="s" style="margin:0">to Sai Physio Care (new person)</div></div>
+ <div class="card dot"><div class="s" style="margin:0">She is <b>not</b> on a call right now.<br>You cannot see her balance.</div></div>
+ <div class="btn p">Approve</div>
+ <div class="btn g">Call her first</div>
+ <div class="btn g">Hold</div>
+ <span class="m" style="top:250px;right:10px">14</span><span class="m" style="top:330px;right:10px">15</span>
+</div>
+<div class="label">B2 · Rahul's one tap, at work</div>
+<div class="legend"><b>14</b>Context that matters: is she on a call?<br><b>15</b>He can approve, call or hold. He can never pay for her.</div></div>
+
+<div class="shot" id="s7"><div class="phone"><div class="who">Sudha's phone</div>
+ <div class="bar"><span>Send money</span><span class="chip">Waiting</span></div>
+ <div class="t">Rahul has not answered yet</div>
+ <div class="s">It has been 15 minutes. What would you like to do?</div>
+ <div class="btn p">Ask Priya instead</div>
+ <div class="btn g">Pay myself after 1 hour</div>
+ <div class="btn g">Cancel</div>
+ <div class="note">The 1-hour wait gives you time to check. The choice stays yours.</div>
+ <span class="m" style="top:300px;right:10px">16</span>
+</div>
+<div class="label">B3 · If no one answers</div>
+<div class="legend"><b>16</b>She keeps final say: a cool-off, not a block.</div></div>
+</div>
+
+<!-- FLOW C -->
+<div class="flowtitle">Flow C · A scam call: pause on pressure</div>
+<div class="row">
+
+<div class="shot" id="s8"><div class="phone"><div class="who">Sudha's phone · on a video call</div>
+ <div class="pause">
+  <div class="chip" style="display:inline-block">On a call with an unknown number</div>
+  <div class="t" style="margin-top:14px">Let's pause for a moment</div>
+  <div class="timer">30</div>
+  <div class="s">Police, CBI, courts and banks <b>never</b> ask you to pay on a call.</div>
+  <div class="btn p">Call Priya now</div>
+  <div class="btn g">End this call</div>
+  <div class="s" style="font-size:12px;margin-top:8px">You can continue after the pause. Nobody is told unless you tap.</div>
+ </div>
+ <span class="m" style="top:48px;right:10px">17</span><span class="m" style="top:196px;right:62px">18</span><span class="m" style="top:404px;right:10px">19</span>
+</div>
+<div class="label">C1 · Pause on pressure</div>
+<div class="legend"><b>17</b>Triggers only when a payment or OTP screen opens during a call with an unknown number.<br><b>18</b>30 seconds to break the caller's hold.<br><b>19</b>One tap to her own person; never a block.</div></div>
+
+<div class="shot" id="s9"><div class="phone"><div class="who">Sudha's phone</div>
+ <div class="bar"><span>My second keys</span><span class="chip">Her rules</span></div>
+ <div class="t">Change who helps you</div>
+ <div class="card"><div class="person"><div class="av">R</div><div style="flex:1"><div class="pn">Rahul</div><div class="pr">Approved once · 15 Dec</div></div><span class="stop" style="border:2px solid #C4452D;color:#C4452D">Remove</span></div></div>
+ <div class="card"><div class="person"><div class="av">P</div><div style="flex:1"><div class="pn">Priya</div><div class="pr">Called you once</div></div><span class="stop" style="border:2px solid #C4452D;color:#C4452D">Remove</span></div></div>
+ <div class="btn g">Add someone</div>
+ <div class="note"><b>Removing</b> someone works at once.<br><b>Adding</b> someone or relaxing a rule takes 24 hours, and your second keys are told. This stops a caller from talking you out of Chaabi.</div>
+ <span class="m" style="top:118px;right:14px">20</span><span class="m" style="top:376px;right:6px">21</span>
+</div>
+<div class="label">C2 · She stays in charge</div>
+<div class="legend"><b>20</b>Every approval is logged for her, not for them.<br><b>21</b>Instant removal protects her from misuse; the 24-hour delay protects her from coaching.</div></div>
+</div>
+
+<footer>Wireframes are concept screens for a case competition. Chaabi, Sudha Kulkarni and Rahul are invented.</footer>
+
+<div id="toast"></div>
+<script>
+(function(){
+ document.body.classList.add('proto');
+ const shots=[...document.querySelectorAll('.shot')];
+ const ids=['A1','A2','A3','A4','B1','B2','B3','C1','C2'];
+ const stage=document.createElement('div');stage.id='stage';
+ const crumb=document.createElement('div');crumb.id='crumb';stage.appendChild(crumb);
+ shots.forEach((s,i)=>{s.dataset.id=ids[i];stage.appendChild(s);});
+ document.querySelectorAll('.flow,.row').forEach(e=>{if(!e.querySelector('.shot'))e.remove();});
+ const nav=document.createElement('div');nav.id='nav';
+ nav.innerHTML='<button id="bk">Back</button><button id="rs">Start again</button><button id="nx">Next screen</button>';
+ stage.appendChild(nav);
+ const side=document.createElement('div');side.id='side';
+ side.innerHTML='<h2>Chaabi prototype</h2><p>Team Blind Love, ProdSprint 2027. Tap the buttons on the phone, or pick a story. Concept screens; Sudha, Rahul and Priya are composite personas.</p>'+
+ '<button data-go="A1">1 \u00b7 Set-up at the branch</button><button data-go="A2">2 \u00b7 Her home screen</button><button data-go="A4">3 \u00b7 First bill with Guide mode</button>'+
+ '<button data-go="B1">4 \u00b7 \u20b918,000 to a new payee</button><button data-go="B3">5 \u00b7 No one answers</button><button data-go="C1">6 \u00b7 A scam call: the pause</button><button data-go="C2">7 \u00b7 Change who helps her</button>'+
+ '<label><input type="checkbox" id="mk"> Hide numbered markers and notes</label>';
+ document.body.prepend(side);document.body.appendChild(stage);
+ const titles={A1:'Day 0 \u00b7 She chooses her second keys',A2:'Her bank app, Chaabi mode on',A3:'Known biller, under her limit: paid alone',A4:'Guide mode: Rahul points, only she taps',B1:'New payee above \u20b910,000: her rule asks for a key',B2:'Rahul\u2019s phone: one tap, no balance shown',B3:'15 minutes, no answer: the choice stays hers',C1:'On a call with an unknown number: the pause',C2:'She adds or removes her keys'};
+ let hist=[];let cur=null;
+ function show(id,push){if(cur&&push!==false)hist.push(cur);cur=id;shots.forEach(s=>s.classList.toggle('active',s.dataset.id===id));crumb.textContent=id+' \u00b7 '+titles[id];
+  side.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));window.scrollTo(0,0);}
+ function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600);}
+ const flow={A1:'A2',A2:'A4',A4:'A3',A3:'B1',B1:'B2',B2:'B3',B3:'C1',C1:'C2',C2:'A2'};
+ document.getElementById('nx').onclick=()=>show(flow[cur]);
+ document.getElementById('bk').onclick=()=>{if(hist.length)show(hist.pop(),false);};
+ document.getElementById('rs').onclick=()=>{hist=[];show('A1',false);};
+ side.querySelectorAll('button[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+ document.getElementById('mk').onchange=e=>document.body.classList.toggle('nomark',e.target.checked);
+ const act={
+  A2:{'Pay a bill':()=>show('A4'),'Send money':()=>show('B1'),'My second keys':()=>show('C2'),'Scan and pay':()=>toast('Scan and pay works as in her bank app today.')},
+  A4:{'Electricity':()=>{toast('She taps Electricity herself. Paid.');setTimeout(()=>show('A3'),900)},'Stop':()=>{toast('Guide mode ended by Sudha.');show('A2')}},
+  A3:{'Read it out to me':()=>{try{const u=new SpeechSynthesisUtterance('Paid. You did it yourself. One thousand two hundred and forty rupees to M S E D C L electricity.');speechSynthesis.speak(u);}catch(e){}toast('Read aloud in her language (Marathi in the real app).')}},
+  B1:{'Ask Rahul':()=>show('B2'),'Ask Priya':()=>{toast('Request sent to Priya.');show('B2')},'Cancel':()=>{toast('Cancelled. Nothing paid.');show('A2')}},
+  B2:{'Approve':()=>{toast('Approved. Sudha\u2019s payment goes through.');setTimeout(()=>show('A2'),900)},'Call her first':()=>toast('Calling Sudha\u2026'),'Hold':()=>{toast('Held. Sudha is told and can ask Priya.');setTimeout(()=>show('B3'),900)}},
+  B3:{'Ask Priya instead':()=>{toast('Request sent to Priya.');show('B2')},'Pay myself after 1 hour':()=>{toast('Cool-off started: she can pay in 1 hour.');show('A2')},'Cancel':()=>{toast('Cancelled. Nothing paid.');show('A2')}},
+  C1:{'Call Priya now':()=>{toast('Calling Priya\u2026 the payment never starts.');show('A2')},'End this call':()=>{toast('Call ended. Nothing paid.');show('A2')}},
+  C2:{'Add someone':()=>toast('Adding someone waits 24 hours, and her keys are told.'),'Remove':()=>toast('Removed at once.')}
+ };
+ shots.forEach(s=>{const id=s.dataset.id,map=act[id]||{};
+  s.querySelectorAll('.btn,.tile,.stop,.phone *').forEach(el=>{const tx=(el.textContent||'').trim();
+   for(const k in map){ if(tx===k || (el.classList.contains('tile')&&tx.endsWith(k)) || (k==='Remove'&&tx==='Remove')){el.classList.add('hot');el.addEventListener('click',ev=>{ev.stopPropagation();map[k]();});break;} } });
+  if(id==='A1'){const p=s.querySelector('.phone');p.classList.add('hot');p.title='Tap to finish set-up';p.addEventListener('click',()=>{toast('Set-up done. Rahul and Priya are invited.');show('A2')});}
+ });
+ show('A1',false);
+})();
+</script>
+</body>
+</html>
